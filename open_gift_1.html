@@ -29,6 +29,34 @@ body{
     color:var(--cream);
 }
 
+.back-button{
+    position:fixed;
+    z-index:4;
+    top:20px;
+    left:20px;
+    display:inline-flex;
+    min-height:44px;
+    align-items:center;
+    padding:0 16px;
+    border:1px solid rgba(255,190,192,.35);
+    border-radius:999px;
+    background:rgba(25,13,23,.82);
+    color:var(--cream);
+    font-size:13px;
+    text-decoration:none;
+    backdrop-filter:blur(8px);
+    transition:background .2s ease,border-color .2s ease;
+}
+.back-button:hover{
+    border-color:rgba(255,190,192,.7);
+    background:rgba(237,36,72,.2);
+    color:var(--cream);
+}
+.back-button:focus-visible{
+    outline:2px solid #ffc1cb;
+    outline-offset:3px;
+}
+
 /* ⭐ Stars */
 .star{
     position:absolute;
@@ -202,6 +230,8 @@ svg{
 </head>
 
 <body>
+
+<a class="back-button" href="gifts.html#gifts">← Back to our gifts</a>
 
 <!-- 🌙 Moon -->
 <div class="moon"></div>

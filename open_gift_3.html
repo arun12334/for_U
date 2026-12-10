@@ -229,6 +229,7 @@ const startBtn=document.getElementById("startBtn");
 const gift=document.getElementById("gift");
 const envelope=document.getElementById("envelope");
 const popup=document.getElementById("popup");
+const letter=document.querySelector(".letter");
 const typingText=document.getElementById("typingText");
 const bgm=document.getElementById("bgm");
 const musicToggle=document.getElementById("musicToggle");
@@ -336,7 +337,8 @@ function startTyping(){
     let i=0;
     function type(){
         if(i<letterText.length){
-            typingText.innerHTML+=letterText.charAt(i);
+            typingText.textContent+=letterText.charAt(i);
+            letter.scrollTop=letter.scrollHeight;
             i++;
             setTimeout(type,30);
         }else{

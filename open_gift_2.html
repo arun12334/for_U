@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Love You SriPriya❤️</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    min-height:100vh;
+    padding:32px 24px 48px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    color:#fff3ef;
+    background:radial-gradient(ellipse at 75% 30%, #601328 0, #34101f 35%, #190d17 76%);
+}
+
+.container{max-width:1080px}
+
+/* Floating Hearts */
+.heart{
+    position:fixed;
+    top:-20px;
+    color:#fb7187;
+    animation: fall linear infinite;
+    pointer-events:none;
+}
+
+@keyframes fall{
+    0%{ transform: translateY(0) rotate(0deg); opacity:1;}
+    100%{ transform: translateY(100vh) rotate(360deg); opacity:0;}
+}
+
+/* Flip Card */
+.flip-card{
+    perspective:1000px;
+    height:100%;
+}
+
+.flip-inner{
+    position:relative;
+    width:100%;
+    aspect-ratio:1/1;
+    border-radius:20px;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+}
+
+.flip-card.flipped .flip-inner{
+    transform: rotateY(180deg);
+}
+
+/* Front & Back */
+.flip-front, .flip-back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    backface-visibility:hidden;
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+    padding:14px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    color:#fff3ef;
+    font-weight:bold;
+}
+
+/* Front */
+.flip-front{
+    background: linear-gradient(135deg,#d2183a,#8a0d27);
+    font-size:clamp(16px,2vw,22px);
+    animation: glow 2s infinite alternate;
+}
+
+/* Back */
+.flip-back{
+    transform: rotateY(180deg);
+    font-size:16px;
+}
+
+/* Glow Animation */
+@keyframes glow{
+    from{ box-shadow:0 0 15px rgba(255,195,200,.22);}
+    to{ box-shadow:0 0 30px rgba(255,119,143,.55);}
+}
+
+.flip-back {
+    flex-direction: column;
+    gap: 9px;
+}
+
+.love-img {
+    width:auto;
+    max-width:90%;
+    height:64%;
+    min-height:0;
+    flex:0 0 64%;
+    object-fit:contain;
+    border-radius: 14px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+.love-text {
+    display:flex;
+    min-height:0;
+    flex:1 1 auto;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    font-size:clamp(12px,1.15vw,15px);
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.page-heading{
+    max-width:700px;
+    margin:0 auto 28px;
+    text-align:center;
+}
+
+.page-heading h1{
+    margin:0;
+    color:#fff3ef;
+    font-size:clamp(24px,4vw,36px);
+    line-height:1.2;
+}
+
+.page-heading p{
+    margin:9px 0 0;
+    color:rgba(255,243,239,.78);
+    font-size:clamp(13px,2vw,16px);
+}
+
+.back-link{
+    display:inline-flex;
+    min-height:40px;
+    align-items:center;
+    margin-bottom:24px;
+    padding:9px 14px;
+    border:1px solid rgba(255,190,192,.35);
+    border-radius:999px;
+    color:#fff3ef;
+    font-size:12px;
+    text-decoration:none;
+}
+.back-link:hover{color:#ff9eae;background:rgba(237,36,72,.12)}
+
+@media(min-width:577px) and (max-width:991px){
+    .flip-inner{aspect-ratio:.82/1}
+    .page-heading{margin-bottom:24px}
+}
+
+@media(max-width:576px){
+    body{padding:20px 12px 40px}
+    .container{padding-right:0;padding-left:0}
+    .back-link{margin-bottom:20px}
+    .page-heading{margin-bottom:18px}
+    .page-heading h1{font-size:clamp(22px,6vw,27px)}
+    .page-heading p{margin-top:7px;font-size:13px}
+    .row{--bs-gutter-x: .85rem;--bs-gutter-y: .85rem}
+    .flip-inner{aspect-ratio:.74/1}
+    .flip-front,.flip-back{border-radius:18px;padding:10px}
+    .flip-front{font-size:17px}
+    .flip-back{gap:7px}
+    .love-img{max-width:92%;height:60%;flex-basis:60%;border-radius:12px}
+    .love-text{font-size:clamp(11px,3.3vw,13px);line-height:1.28}
+}
+
+@media(max-width:360px){
+    body{padding-right:10px;padding-left:10px}
+    .flip-inner{aspect-ratio:.68/1}
+    .flip-front{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- Falling Hearts Script -->
+<script>
+const heartCount = window.matchMedia("(max-width:576px)").matches ? 18 : 40;
+for(let i=0;i<heartCount;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(12+Math.random()*20)+"px";
+    heart.style.animationDuration=(3+Math.random()*5)+"s";
+    document.body.appendChild(heart);
+}
+</script>
+
+<div class="container">
+
+<a class="back-link" href="gifts.html#gifts">← Back to our gifts</a>
+<header class="page-heading">
+    <h1>💝 Reasons Why I Love You 💕</h1>
+    <p>💝 Just Click to Enjoy 💕</p>
+</header>
+
+
+<div class="row g-3">
+
+<script>
+const reasons = [
+"Your smile makes my whole day brighter 💕",
+"Your eyes speak what words never can 👀💖",
+"The way you care melts my heart ❤️",
+"Your laugh is my favorite music 🎶",
+"You understand me without words 🫶",
+"You make even simple moments special ✨",
+"Your kindness makes you beautiful 🌸",
+"You stand by me no matter what 🤝",
+"Your presence feels like home 🏡",
+"You inspire me to be better 🌟",
+"You are my best friend and my love 👩‍❤️‍👨",
+"Life feels perfect with you by my side 💞"
+];
+const colors = [
+"linear-gradient(135deg,#601328,#34101f)",
+"linear-gradient(135deg,#8a0d27,#3a101f)",
+"linear-gradient(135deg,#b31339,#561126)",
+"linear-gradient(135deg,#2a101e,#6d102a)",
+"linear-gradient(135deg,#ed2448,#7e112d)",
+"linear-gradient(135deg,#391322,#9b1334)",
+"linear-gradient(135deg,#6f142b,#28101d)",
+"linear-gradient(135deg,#a7193b,#4b1024)",
+"linear-gradient(135deg,#34101f,#8c1932)",
+"linear-gradient(135deg,#d2183a,#5c1025)",
+"linear-gradient(135deg,#501224,#a71f3c)",
+"linear-gradient(135deg,#2a101e,#68152d)"
+];
+
+for(let i=0;i<12;i++){
+const photoNumber=(i%10)+1;
+document.write(`
+<div class="col-6 col-md-3">
+    <div class="flip-card" onclick="flipCard(this, ${i+1})">
+        <div class="flip-inner">
+            <div class="flip-front">
+                Reason #${i+1}
+            </div>
+               <div class="flip-back" style="background:${colors[i]}">
+         <img src="lover/${photoNumber}.jpg" class="love-img" alt="A favorite photo">
+        <div class="love-text">${reasons[i]}</div>
+      </div>
+        </div>
+    </div>
+</div>
+`);
+}
+
+
+let currentAudio = null;
+const audioCache = {};
+
+// preload audios
+for (let i = 1; i <= 12; i++) {
+    const audio = new Audio(`assets/flip/${i}.mp3`);
+    audio.preload = "auto";
+    audioCache[i] = audio;
+}
+
+function flipCard(card, index) {
+    // flip
+    card.classList.toggle('flipped');
+
+    // stop previous audio
+    if (currentAudio && currentAudio !== audioCache[index]) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+    }
+
+    const audio = audioCache[index];
+
+    // if same card clicked again → pause
+    if (!audio.paused) {
+        audio.pause();
+        audio.currentTime = 0;
+        return;
+    }
+
+    audio.currentTime = 0;
+    audio.play().catch(err => {
+        console.log("Audio blocked:", err);
+    });
+
+    currentAudio = audio;
+}
+
+</script>
+
+</div>
+</div>
+
+<div style="margin-bottom: 150px;">
+
+</div>
+
+</body>
+</html>

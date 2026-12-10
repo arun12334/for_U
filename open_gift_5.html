@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#190d17" />
+    <meta name="description" content="A moonlit birthday keepsake, made with love for Sripriya." />
+    <title>A Moon for Sripriya — Always, You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --night: #190d17;
+        --wine: #2a101e;
+        --rose: #ee7e91;
+        --red: #ed2448;
+        --cream: #fff3ef;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        position: relative;
+        display: flex;
+        min-height: 100vh;
+        min-height: 100svh;
+        flex-direction: column;
+        margin: 0;
+        overflow-x: hidden;
+        background:
+          radial-gradient(ellipse at 75% 30%, rgba(96,19,40,.72), transparent 46%),
+          linear-gradient(145deg, #190d17, #2a101e 58%, #160a14);
+        color: var(--cream);
+        font-family: "DM Sans", "Segoe UI", sans-serif;
+        isolation: isolate;
+      }
+
+      body::before {
+        position: fixed;
+        z-index: -1;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(247,199,192,.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(247,199,192,.035) 1px, transparent 1px);
+        background-size: 64px 64px;
+        content: "";
+        mask-image: radial-gradient(ellipse at center, #000, transparent 78%);
+        pointer-events: none;
+      }
+
+      .star-field {
+        position: fixed;
+        z-index: 0;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .star {
+        position: absolute;
+        width: var(--size);
+        height: var(--size);
+        border-radius: 50%;
+        background: #fff8f4;
+        box-shadow: 0 0 10px rgba(255,230,224,.8);
+        animation: twinkle var(--duration) ease-in-out var(--delay) infinite alternate;
+      }
+
+      .page-controls {
+        position: absolute;
+        z-index: 5;
+        top: 0;
+        left: 0;
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 22px clamp(16px,5vw,56px);
+      }
+
+      .back-link,
+      .music-button {
+        display: inline-flex;
+        min-height: 42px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 16px;
+        border: 1px solid rgba(255,190,192,.32);
+        border-radius: 999px;
+        background: rgba(25,13,23,.55);
+        color: var(--cream);
+        font: inherit;
+        font-size: 12px;
+        text-decoration: none;
+        backdrop-filter: blur(12px);
+        transition: border-color .2s ease, background .2s ease, transform .2s ease;
+      }
+
+      .music-button { cursor: pointer; }
+      .back-link:hover,
+      .music-button:hover {
+        transform: translateY(-1px);
+        border-color: rgba(238,126,145,.75);
+        background: rgba(237,36,72,.16);
+        color: #fff;
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        flex: 1;
+        place-items: center;
+        padding: 100px clamp(16px,5vw,64px) 54px;
+      }
+
+      .moon-card {
+        display: grid;
+        width: min(1120px,100%);
+        grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);
+        align-items: center;
+        gap: clamp(26px,6vw,78px);
+        padding: clamp(24px,5vw,68px);
+        border: 1px solid rgba(255,220,218,.13);
+        border-radius: 32px;
+        background: linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+        box-shadow: 0 30px 90px rgba(5,0,4,.34), inset 0 1px rgba(255,255,255,.06);
+        backdrop-filter: blur(14px);
+      }
+
+      .moon-visual {
+        position: relative;
+        display: grid;
+        min-width: 0;
+        min-height: 360px;
+        place-items: center;
+        animation: moon-arrive 1.2s cubic-bezier(.2,.75,.3,1) both;
+      }
+
+      .moon-glow {
+        position: absolute;
+        width: min(82%,330px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: rgba(237,36,72,.3);
+        filter: blur(48px);
+        animation: glow-breathe 4s ease-in-out infinite alternate;
+      }
+
+      .moon-orbit {
+        position: absolute;
+        width: min(100%,380px);
+        aspect-ratio: 1;
+        border: 1px solid rgba(255,202,206,.22);
+        border-radius: 50%;
+        transform: rotate(-24deg) scaleY(.72);
+        animation: orbit-turn 28s linear infinite;
+      }
+
+      .moon-orbit::before,
+      .moon-orbit::after {
+        position: absolute;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--rose);
+        box-shadow: 0 0 18px rgba(238,126,145,.85);
+        content: "";
+      }
+
+      .moon-orbit::before { top: 12%; left: 21%; }
+      .moon-orbit::after { right: 12%; bottom: 18%; width: 6px; height: 6px; }
+
+      .moon-image-frame {
+        position: relative;
+        display: grid;
+        width: min(76%,300px);
+        aspect-ratio: 1;
+        place-items: center;
+        margin: 0;
+        padding: 9px;
+        border: 1px solid rgba(255,240,234,.56);
+        border-radius: 50%;
+        background: linear-gradient(145deg,rgba(255,243,239,.2),rgba(237,36,72,.12));
+        box-shadow: 0 0 38px rgba(255,210,210,.28), 0 0 100px rgba(237,36,72,.2);
+        animation: moon-float 5s ease-in-out 1.2s infinite;
+      }
+
+      .moon-image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: inset 0 0 24px rgba(0,0,0,.2);
+      }
+
+      .image-status {
+        position: absolute;
+        right: 0;
+        bottom: -34px;
+        left: 0;
+        margin: 0;
+        color: rgba(255,243,239,.72);
+        font-size: 11px;
+        text-align: center;
+      }
+
+      .moon-copy { animation: copy-arrive .8s .25s ease both; }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 17px;
+        color: #ff9eae;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 24px;
+        height: 1px;
+        background: var(--rose);
+        content: "";
+      }
+
+      h1 {
+        max-width: 620px;
+        margin: 0;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(40px,5.3vw,68px);
+        font-weight: 500;
+        letter-spacing: -.045em;
+        line-height: 1.04;
+      }
+
+      h1 em { color: var(--rose); font-weight: 500; }
+
+      .date-line {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin: 23px 0 19px;
+        padding: 10px 15px;
+        border: 1px solid rgba(238,126,145,.38);
+        border-radius: 999px;
+        background: rgba(237,36,72,.09);
+        color: #ffe3e3;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .12em;
+      }
+
+      .date-line span { color: var(--rose); }
+
+      .intro {
+        max-width: 500px;
+        margin: 0;
+        color: rgba(255,243,239,.78);
+        font-size: 15px;
+        line-height: 1.85;
+      }
+
+      blockquote {
+        max-width: 500px;
+        margin: 22px 0 0;
+        padding: 0 0 0 17px;
+        border-left: 2px solid var(--rose);
+        color: var(--cream);
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(19px,2.4vw,25px);
+        font-style: italic;
+        line-height: 1.5;
+      }
+
+      .wish-button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 26px;
+        padding: 0 21px;
+        border: 1px solid rgba(255,190,192,.6);
+        border-radius: 999px;
+        background: linear-gradient(115deg,#ed2448,#971333);
+        box-shadow: 0 10px 28px rgba(173,12,43,.27);
+        color: #fff;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform .2s ease, box-shadow .2s ease;
+      }
+
+      .wish-button:hover { transform: translateY(-2px); box-shadow: 0 15px 34px rgba(220,22,57,.38); }
+      .page-note { margin: 16px 0 0; color: rgba(255,243,239,.55); font-size: 11px; }
+      .music-status { position: fixed; z-index: 5; top: 70px; right: clamp(16px,5vw,56px); color: #ffb1ba; font-size: 11px; }
+      .wish-heart {
+        position: fixed;
+        z-index: 8;
+        color: #ff7890;
+        font-size: var(--size);
+        pointer-events: none;
+        animation: heart-rise 2.8s ease-out var(--delay) forwards;
+      }
+
+      @keyframes twinkle { from { opacity: .22; transform: scale(.7); } to { opacity: 1; transform: scale(1.2); } }
+      @keyframes orbit-turn { to { transform: rotate(336deg) scaleY(.72); } }
+      @keyframes moon-arrive { from { opacity: 0; transform: translateY(28px) scale(.86); } to { opacity: 1; transform: translateY(0) scale(1); } }
+      @keyframes moon-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+      @keyframes glow-breathe { from { opacity: .55; transform: scale(.88); } to { opacity: .95; transform: scale(1.08); } }
+      @keyframes copy-arrive { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes heart-rise { 0% { opacity: 0; transform: translate3d(0,0,0) scale(.65) rotate(-8deg); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate3d(var(--drift),-190px,0) scale(1.15) rotate(18deg); } }
+
+      @media (max-width:760px) {
+        .page-controls { padding: 16px; }
+        main { padding: 86px 16px 30px; }
+        .moon-card { max-width: 560px; grid-template-columns: 1fr; gap: 19px; padding: 23px 22px 27px; border-radius: 25px; }
+        .moon-visual { min-height: 260px; }
+        .moon-image-frame { width: min(64%,250px); }
+        .moon-orbit { width: min(86%,310px); }
+        .moon-glow { width: min(70%,245px); }
+        .moon-copy { text-align: center; }
+        .eyebrow { justify-content: center; margin-bottom: 12px; font-size: 9px; }
+        h1 { margin-inline: auto; font-size: clamp(35px,9vw,52px); }
+        .date-line { margin: 17px 0 13px; }
+        .intro, blockquote { margin-right: auto; margin-left: auto; }
+        blockquote { padding: 0; border: 0; }
+        .music-status { top: 62px; right: 16px; }
+      }
+
+      @media (max-width:420px) {
+        .back-link, .music-button { min-height: 38px; padding: 0 12px; font-size: 11px; }
+        main { padding-right: 12px; padding-left: 12px; }
+        .moon-card { padding: 19px 16px 23px; }
+        .moon-visual { min-height: 235px; }
+        .moon-image-frame { width: min(62%,220px); }
+        .moon-orbit { width: min(82%,270px); }
+        .intro { font-size: 13px; line-height: 1.75; }
+        .page-note { font-size: 10px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="star-field" id="starField" aria-hidden="true"></div>
+    <header class="page-controls">
+      <a class="back-link" href="gifts.html#gifts">← Back to our gifts</a>
+      <button class="music-button" id="musicButton" type="button" aria-pressed="false">♫ Play music</button>
+    </header>
+
+    <main>
+      <article class="moon-card" aria-labelledby="giftTitle">
+        <div class="moon-visual">
+          <div class="moon-glow" aria-hidden="true"></div>
+          <div class="moon-orbit" aria-hidden="true"></div>
+          <figure class="moon-image-frame">
+            <img
+              class="moon-image"
+              id="birthdayMoon"
+              src="https://lunaf.com/img/moon/m-phase-12.webp"
+              alt="Moon image chosen to remember Sripriya's birthday on March 6, 2001."
+            />
+          </figure>
+          <p class="image-status" id="imageStatus" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="moon-copy">
+          <p class="eyebrow">A MOONLIGHT MEMORY FOR SRIPRIYA</p>
+          <h1 id="giftTitle">The moon on the day <em>you arrived.</em></h1>
+          <p class="date-line"><span aria-hidden="true">✦</span><time datetime="2001-03-06">6 March 2001</time><span aria-hidden="true">✦</span></p>
+          <p class="intro" lang="ta">
+            இந்தப் படத்தில் இருப்பது, நீ பிறந்த 6 மார்ச் 2001 அன்று வானில் தெரிந்த நிலவின் தோற்றம்.
+            அந்த அழகான நாளின் நினைவாக இதை உனக்காகச் சேமித்து வைத்திருக்கிறேன்.
+          </p>
+          <blockquote>“Of all the lights in the night sky, my favorite has always been you.”</blockquote>
+          <a
+            class="wish-button"
+            id="wishButton"
+            href="https://lunaf.com/lunar-calendar/2001/03/06/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Send a little wish to the moon <span aria-hidden="true">♡</span>
+          </a>
+          <p class="page-note">A birthday moon, saved with all my love.</p>
+        </div>
+      </article>
+    </main>
+
+    <p class="music-status" id="musicStatus" role="status" aria-live="polite"></p>
+    <audio id="bgm" src="assets/lovebgm2.mp3" preload="auto" loop></audio>
+
+    <script>
+      const starField = document.querySelector("#starField");
+      const music = document.querySelector("#bgm");
+      const musicButton = document.querySelector("#musicButton");
+      const musicStatus = document.querySelector("#musicStatus");
+      const moonImage = document.querySelector("#birthdayMoon");
+      const imageStatus = document.querySelector("#imageStatus");
+      const wishButton = document.querySelector("#wishButton");
+
+      for (let index = 0; index < 48; index += 1) {
+        const star = document.createElement("span");
+        star.className = "star";
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.setProperty("--size", `${1 + Math.random() * 2}px`);
+        star.style.setProperty("--duration", `${2 + Math.random() * 3}s`);
+        star.style.setProperty("--delay", `${Math.random() * -4}s`);
+        starField.append(star);
+      }
+
+      const setMusicState = (isPlaying) => {
+        musicButton.setAttribute("aria-pressed", String(isPlaying));
+        musicButton.textContent = isPlaying ? "♫ Pause music" : "♫ Play music";
+      };
+
+      const playMusic = () => {
+        void music.play().then(() => {
+          setMusicState(true);
+          musicStatus.textContent = "Your moonlight soundtrack is playing.";
+        }).catch(() => {
+          setMusicState(false);
+          musicStatus.textContent = "Tap Play music to start the soundtrack.";
+        });
+      };
+
+      musicButton.addEventListener("click", () => {
+        if (music.paused) {
+          playMusic();
+          return;
+        }
+
+        music.pause();
+        setMusicState(false);
+        musicStatus.textContent = "Music is paused.";
+      });
+
+      music.addEventListener("playing", () => setMusicState(true));
+      music.addEventListener("pause", () => setMusicState(false));
+      music.addEventListener("error", () => {
+        setMusicState(false);
+        musicStatus.textContent = "The soundtrack could not be loaded.";
+      });
+
+      moonImage.addEventListener("error", () => {
+        imageStatus.textContent = "The moon image could not be loaded. Check your internet connection.";
+      });
+
+      wishButton.addEventListener("click", () => {
+        const bounds = wishButton.getBoundingClientRect();
+        for (let index = 0; index < 14; index += 1) {
+          const heart = document.createElement("span");
+          heart.className = "wish-heart";
+          heart.textContent = index % 3 === 0 ? "♡" : "♥";
+          heart.style.left = `${bounds.left + bounds.width / 2}px`;
+          heart.style.top = `${bounds.top + 6}px`;
+          heart.style.setProperty("--size", `${13 + Math.random() * 13}px`);
+          heart.style.setProperty("--drift", `${(Math.random() - .5) * 170}px`);
+          heart.style.setProperty("--delay", `${Math.random() * .45}s`);
+          document.body.append(heart);
+          heart.addEventListener("animationend", () => heart.remove(), { once: true });
+        }
+        musicStatus.textContent = "Your little wish is on its way to the moon. ♡";
+      });
+
+      playMusic();
+    </script>
+  </body>
+</html>

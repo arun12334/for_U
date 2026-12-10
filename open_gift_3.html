@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I Love You SriPriya❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    overflow-x:hidden;
+    overflow-y:auto;
+    padding:64px 16px;
+    background:radial-gradient(ellipse at 75% 30%, #601328 0, #34101f 35%, #190d17 76%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    font-family:'Segoe UI',sans-serif;
+    color:#fff3ef;
+}
+
+/* ❤️ Falling Hearts */
+.falling-heart{
+    position:fixed;
+    z-index:1;
+    top:-20px;
+    color:#fb7187;
+    font-size:20px;
+    animation:fall linear forwards;
+    pointer-events:none;
+}
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Start Button */
+.start-btn{
+    padding:15px 40px;
+    font-size:20px;
+    border:1px solid rgba(255,190,192,.35);
+    border-radius:50px;
+    background:linear-gradient(115deg,#d2183a,#8a0d27);
+    color:#fff;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease;
+}
+.start-btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(210,24,58,.34)}
+
+/* Gift Box */
+.gift-box{
+    width:200px;height:200px;
+    background:linear-gradient(145deg,#ed2448,#8a0d27);
+    border-radius:15px;
+    position:relative;
+    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+    display:none;
+    animation:bounce 1.2s infinite alternate;
+}
+@keyframes bounce{
+    from{transform:translateY(0)}
+    to{transform:translateY(-20px)}
+}
+.ribbon{width:40px;height:200px;background:#ffb1ba;position:absolute;left:80px}
+.ribbon-h{width:200px;height:40px;background:#ffb1ba;position:absolute;top:80px}
+
+/* Envelope */
+.envelope{
+    width:240px;height:160px;
+    background:linear-gradient(145deg,#391322,#24101d);
+    border:1px solid rgba(255,200,201,.24);
+    border-radius:10px;
+    position:relative;
+    display:none;
+    margin-top:30px;
+}
+.flap{
+    position:absolute;
+    width:0;height:0;
+    border-left:120px solid transparent;
+    border-right:120px solid transparent;
+    border-bottom:90px solid #8a0d27;
+    top:-90px;
+    left:0;
+    transform-origin:bottom;
+    transition:1s;
+}
+.envelope.open .flap{transform:rotateX(180deg)}
+
+/* Popup */
+.popup{
+    position:fixed;
+    z-index:10;
+    inset:0;
+    background:rgba(7,3,8,.78);
+    display:none;
+    align-items:center;
+    justify-content:center;
+}
+
+/* 📄 Real Notebook Letter */
+.letter{
+    width:90%;
+    max-width:540px;
+    height:500px;
+    max-height:calc(100dvh - 32px);
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            #2a101e 0px,
+            #2a101e 28px,
+            #45202e 29px
+        );
+    border:1px solid rgba(255,200,201,.24);
+    border-radius:15px;
+    padding:35px 30px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.5);
+    overflow:auto;
+    white-space:pre-line;
+    font-family:'Noto Serif Tamil', serif;
+    font-size:18px;
+    line-height:1.8;
+    color:#fff3ef;
+    position:relative;
+}
+
+/* Notebook margin line */
+.letter::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:25px;
+    width:2px;
+    height:100%;
+    background:#ed2448;
+}
+
+.close{
+    position:absolute;
+    right:20px;
+    top:15px;
+    font-size:25px;
+    cursor:pointer;
+    color:#fb7187;
+}
+
+.typing{
+    border-right:2px solid #fb7187;
+    animation:blink 0.8s infinite;
+}
+@keyframes blink{
+    50%{border-color:transparent}
+}
+.back-link,.music-toggle{
+    position:fixed;
+    z-index:12;
+    top:16px;
+    padding:9px 13px;
+    border:1px solid rgba(255,190,192,.35);
+    border-radius:999px;
+    background:rgba(25,13,23,.88);
+    color:#fff3ef;
+    font-size:11px;
+    text-decoration:none;
+    cursor:pointer;
+}
+.back-link{left:16px}
+.music-toggle{right:16px}
+.music-status{position:fixed;z-index:12;right:16px;top:54px;color:#ffb1ba;font-size:10px}
+@media(max-width:600px){
+    body{padding:70px 12px 24px}
+    .popup{padding:12px}
+    .letter{
+        width:100%;
+        height:calc(100dvh - 100px);
+        min-height:280px;
+        max-height:500px;
+        padding:35px 20px 28px 44px;
+        font-size:clamp(14px,4vw,16px);
+        line-height:1.7;
+    }
+    .letter::before{left:27px}
+    .close{top:10px;right:14px}
+    .envelope{max-width:90vw}
+    .music-status{top:52px;right:16px}
+}
+</style>
+</head>
+
+<body>
+
+<a class="back-link" href="gifts.html#gifts">← Back to our gifts</a>
+<button id="musicToggle" class="music-toggle" type="button" aria-pressed="false">♫ Play music</button>
+<p id="musicStatus" class="music-status" role="status" aria-live="polite"></p>
+
+<button id="startBtn" class="start-btn">🎉 Click For Surprise</button>
+
+<div id="gift" class="gift-box">
+    <div class="ribbon"></div>
+    <div class="ribbon-h"></div>
+</div>
+
+<div id="envelope" class="envelope">
+    <div class="flap"></div>
+</div>
+
+<div id="popup" class="popup">
+  <div class="letter">
+    <div class="close" onclick="closeLetter()">✖</div>
+    <div id="typingText"></div>
+  </div>
+</div>
+
+<!-- 🎵 Background BGM -->
+<audio id="bgm" loop>
+  <source src="assets/lovebgm.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const startBtn=document.getElementById("startBtn");
+const gift=document.getElementById("gift");
+const envelope=document.getElementById("envelope");
+const popup=document.getElementById("popup");
+const typingText=document.getElementById("typingText");
+const bgm=document.getElementById("bgm");
+const musicToggle=document.getElementById("musicToggle");
+const musicStatus=document.getElementById("musicStatus");
+
+const letterText=`💌 என் உயிர்க்கு எழுதும் காதல் கடிதம் 💌
+
+என் உயிரே,
+இந்த உலகத்தில் எல்லாவற்றுக்கும் ஒரு பெயர் உண்டு…
+ஆனால் என் இதயத்தில் உனக்கான இடத்துக்கு பெயரே இல்லை.
+அது ஒரு உணர்வு… ✨ வார்த்தைகள் விவரிக்க முடியாத ஆழம்…💖
+
+பல வருட காத்திருப்புக்கு பின் கிடைத்த காவியம் நீ 🫰💘
+
+இங்கு அனைவருக்கும் இந்த உலகத்தில் ஒரு இடம் பிடிக்க ஆசை
+ஆனால் எனக்கோ உன் மனதில் இடம் பிடிக்க ஆசை 😉✨
+
+உன்னை நான் பார்த்த நாளிலிருந்து,
+என் வாழ்க்கை ஒரு புதிய அர்த்தத்தை நோக்கி நகரத் தொடங்கிவிட்டது 😍
+
+காலம் மாறலாம்…
+வயது கூடலாம்…
+நாட்கள் நகரலாம்…
+எண்ணங்கள் மாறலாம்…
+
+ஆனால் என்னவளே உன்னிடம் வைத்த என் காதல் மாறாத ஒன்றாகவே இருக்கும்.
+
+ஒரு நண்பனாக உன் சிந்தனைகளை புரிந்து கொள்வேன்
+ஒரு தாயாக உன் உணர்வுகளை புரிந்து கொள்வேன்
+ஒரு தந்தையாக உன் தவறுகளை கடிந்து கொள்வேன்
+ஒரு காதலனாக நீ செய்யும் குறும்புகளை பொறுத்துக் கொள்வேன்
+ஒரு கணவனாக உன்னை புரிந்து கொள்வேன்
+
+என் வாழ்க்கை இருளாக கிடந்த நேரத்தில்
+நிலவொழியாக வந்தவள் நீ 🌙
+
+தேவதையின் வேலை கேட்ட வரங்களை தருவது நான் கேட்ட வரமோ ஒரு பெண்ணை ஆனால் கிடைத்ததோ அந்த தேவதையே
+
+நான் எந்த வாக்குறுதியும் உனக்கு அளிக்க விரும்பவில்லை. ஆனால் ஒன்று மட்டும் உறுதி 💯  என் வாழ்நாள் முழுக்க உன் வாழ்நாளுடன் கலந்திருப்பேன் 🙂 இன்ப துன்ப அனைத்திலும் உடன் இருப்பேன் 
+
+
+இந்த நொடி முதல் நீ என் வாழ்க்கைக்குள் நீ அடியெடுத்து வைக்கும் நொடி வரை உன் வருகைக்கா காத்திருப்பேன் 
+
+
+(Send me WhatsApp message)
+என் காதலை ஏற்றுக் கொண்டால் 
+I love you என்று அனுப்பு 
+எனது இந்த காவியத்தை ஏற்று கொண்டால்
+I like you என்று அனுப்பு 
+அதில் நான் புரிந்து கொள்வேன் 
+ ( பதிலளிக்க விரும்பினால் மட்டும் )🙂
+
+உன் வருங்கால கணவன்  
+அருண் 🙃`;
+
+function updateMusicButton(){
+    musicToggle.textContent=bgm.paused?"♫ Play music":"♫ Pause music";
+    musicToggle.setAttribute("aria-pressed",String(!bgm.paused));
+}
+
+function playMusic(){
+    bgm.volume=0.6;
+    bgm.play().then(()=>{
+        musicStatus.textContent="Music is playing.";
+        updateMusicButton();
+    }).catch(()=>{
+        musicStatus.textContent="Music could not start automatically. Tap Play music to try again.";
+        updateMusicButton();
+    });
+}
+
+musicToggle.addEventListener("click",()=>{
+    if(bgm.paused){
+        playMusic();
+    }else{
+        bgm.pause();
+        musicStatus.textContent="Music is paused.";
+        updateMusicButton();
+    }
+});
+
+startBtn.onclick=()=>{
+    playMusic();
+    startBtn.style.display="none";
+    gift.style.display="block";
+
+    setTimeout(()=>{
+        gift.style.display="none";
+        envelope.style.display="block";
+
+        setTimeout(()=>{
+            envelope.classList.add("open");
+
+            setTimeout(()=>{
+                popup.style.display="flex";
+                startTyping();
+            },1000);
+        },800);
+    },4000);
+};
+
+function startTyping(){
+    typingText.classList.add("typing");
+
+    let i=0;
+    function type(){
+        if(i<letterText.length){
+            typingText.innerHTML+=letterText.charAt(i);
+            i++;
+            setTimeout(type,30);
+        }else{
+            typingText.classList.remove("typing");
+        }
+    }
+    type();
+}
+
+/* ❤️ Continuous falling hearts */
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="falling-heart";
+    h.innerHTML="❤";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(Math.random()*3+4)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+},300);
+
+function closeLetter(){
+    popup.style.display="none";
+    bgm.pause();
+    musicStatus.textContent="Music is paused.";
+    updateMusicButton();
+}
+</script>
+
+</body>
+</html>

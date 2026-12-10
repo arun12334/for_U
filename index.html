@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#190d17" />
+    <meta name="description" content="A little love story, made just for you." />
+    <title>For My Favorite Person</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="is-locked">
+    <section class="welcome-screen" id="welcome" aria-labelledby="welcomeTitle">
+      <div class="welcome-orbit welcome-orbit-one"></div>
+      <div class="welcome-orbit welcome-orbit-two"></div>
+      <div class="welcome-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="moon-scene" id="moonScene" aria-hidden="true">
+        <div class="moon-stars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="moon-light"></div>
+        <div class="moon-disc">
+          <img class="moon-portrait" src="lover/9.jpg" alt="" aria-hidden="true" />
+        </div>
+        <div class="moon-letter" id="moonLetter" role="region" aria-labelledby="moonLetterTitle" aria-hidden="true" tabindex="-1">
+          <div class="moon-envelope" aria-hidden="true">
+            <span class="moon-envelope-flap"></span>
+            <span class="moon-envelope-pocket"></span>
+            <span class="moon-envelope-seal">♥</span>
+          </div>
+          <div class="moon-letter-paper">
+            <p class="moon-letter-heading" id="moonLetterTitle">A LITTLE LETTER FOR YOU</p>
+            <p class="moon-letter-text" id="typingText"></p>
+            <p class="visually-hidden" id="letterStatus" role="status" aria-live="polite"></p>
+            <button class="moon-music-button" id="moonMusicButton" type="button" aria-label="Play the moon song" aria-pressed="false" hidden>
+              <span aria-hidden="true">♫</span><span id="moonMusicButtonText">Play music</span>
+            </button>
+            <button class="moon-explore-button" id="exploreStory" type="button" hidden>
+              <span>Explore our story</span><span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="welcome-content">
+        <p class="welcome-kicker"><span></span> A LITTLE SOMETHING FOR YOU <span></span></p>
+        <div class="welcome-heart" aria-hidden="true">
+          <svg viewBox="0 0 220 205">
+            <path class="heart-back" d="M110 190 26 104C-20 56 52-5 110 46c58-51 130 10 84 58z" />
+            <path class="heart-front" d="M110 190 26 104C-20 56 52-5 110 46c58-51 130 10 84 58z" />
+            <path class="heart-highlight" d="M42 96C23 72 46 46 68 49" />
+            <path class="heart-shine" d="M54 77c5-9 13-13 22-13" />
+          </svg>
+        </div>
+        <p class="welcome-for">FOR MY FAVORITE PERSON</p>
+        <h1 id="welcomeTitle">I made this<br />just <em>for you.</em></h1>
+        <p class="welcome-copy">A little story, a few reasons, and one very important question.</p>
+        <a class="open-button" id="openSite" href="gifts.html">
+          <span class="open-button-icon" aria-hidden="true">♥</span>
+          <span>Open our story</span>
+          <span class="open-button-arrow" aria-hidden="true">→</span>
+        </a>
+        <p class="welcome-footnote">BEST EXPERIENCED WITH A LITTLE TIME ♡</p>
+      </div>
+      <span class="welcome-bottom-note">MADE WITH ALL MY HEART</span>
+    </section>
+    <audio id="moonSong" preload="auto">
+      <source src="assets/RemoBgm.mp3" type="audio/mpeg" />
+    </audio>
+    <script src="scripts/main.js"></script>
+  </body>
+</html>

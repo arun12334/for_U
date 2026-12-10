@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#190d17" />
+    <title>The Question — Always, You</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .proposal-music-button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 7px; padding: 0 13px; border: 1px solid rgba(255,190,192,.35); border-radius: 999px; background: rgba(255,255,255,.05); color: var(--cream); font-size: 9px; font-weight: 700; letter-spacing: .06em; cursor: pointer; }
+      .proposal-music-button:hover { border-color: #fb7187; background: rgba(237,36,72,.14); }
+      @media (max-width: 650px) { .proposal-music-button { min-height: 34px; padding: 0 10px; font-size: 8px; } }
+    </style>
+  </head>
+  <body>
+    <audio id="proposalMusic" src="assets/RemoBgm.mp3" preload="auto" loop autoplay></audio>
+
+    <header class="site-header">
+      <a class="brand" href="gifts.html#gifts" aria-label="Back to our gifts">
+        <span class="brand-heart">♥</span><span>ALWAYS, YOU</span>
+      </a>
+      <nav class="site-nav" aria-label="Gift navigation">
+        <a href="gifts.html#gifts">BACK TO GIFTS</a>
+      </nav>
+      <button class="proposal-music-button" id="proposalMusicButton" type="button" aria-pressed="false">♫ Play music</button>
+    </header>
+
+    <main>
+      <section class="story-section question-section" id="question" aria-labelledby="questionTitle">
+        <div class="question-backdrop" aria-hidden="true">
+          <div class="question-orbit"></div>
+          <span class="question-petal petal-one"></span>
+          <span class="question-petal petal-two"></span>
+        </div>
+        <div class="question-copy reveal">
+          <p class="eyebrow"><span></span> SO, HERE'S THE BIG QUESTION</p>
+          <h2 id="questionTitle">Will you<br /> marry <em>me?</em></h2>
+          <p class="section-copy">No grand speech can say it quite right. I just know that every tomorrow sounds better with you in it.</p>
+          <div class="answer-actions" id="answerActions">
+            <button class="primary-action answer-yes" id="yesButton" type="button">YES, I WILL! <span aria-hidden="true">💍</span></button>
+            <button class="secondary-action" id="notYetButton" type="button">NO <span aria-hidden="true">🙈</span></button>
+          </div>
+          <p class="answer-message" id="answerMessage" role="status" aria-live="polite"></p>
+          <p class="question-signoff">Whatever your answer, you will always be someone very special to me. <span>♡</span></p>
+        </div>
+        <div class="question-heart reveal" aria-hidden="true">
+          <div class="question-heart-glow"></div>
+          <svg viewBox="0 0 220 205">
+            <path class="heart-back" d="M110 190 26 104C-20 56 52-5 110 46c58-51 130 10 84 58z" />
+            <path class="heart-front" d="M110 190 26 104C-20 56 52-5 110 46c58-51 130 10 84 58z" />
+            <path class="heart-facet" d="m110 46 8 68-8 76-35-87z" />
+            <path class="heart-facet-dark" d="m110 46 8 68 76-10z" />
+            <path class="heart-highlight" d="M42 96C23 72 46 46 68 49" />
+            <path class="heart-shine" d="M54 77c5-9 13-13 22-13" />
+          </svg>
+        </div>
+        <span class="section-number">06 <i></i> THE QUESTION</span>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="gifts.html#gifts"><span class="brand-heart">♥</span><span>ALWAYS, YOU</span></a>
+      <p>Made with all my heart <span>♥</span></p>
+      <a href="gifts.html#gifts">BACK TO GIFTS ↑</a>
+    </footer>
+
+    <p class="visually-hidden" id="proposalMusicStatus" role="status" aria-live="polite"></p>
+    <dialog class="proposal-surprise" id="proposalSurprise" aria-labelledby="proposalSurpriseTitle">
+      <div class="proposal-surprise-content">
+        <button class="proposal-surprise-close" id="proposalSurpriseClose" type="button" aria-label="Close surprise">×</button>
+        <p class="eyebrow"><span></span> A LITTLE SURPRISE FOR US</p>
+        <img class="proposal-surprise-image" src="lover/family_photo.png" alt="A family photo to look forward to sharing together" />
+        <h2 id="proposalSurpriseTitle">Count the days...</h2>
+        <p class="proposal-surprise-message">I'm coming for you soon <span aria-hidden="true">♥</span></p>
+      </div>
+    </dialog>
+    <div class="celebration-layer" id="celebrationLayer" aria-hidden="true"></div>
+    <script src="scripts/main.js"></script>
+    <script>
+      const proposalMusic = document.querySelector("#proposalMusic");
+      const proposalMusicButton = document.querySelector("#proposalMusicButton");
+      const proposalMusicStatus = document.querySelector("#proposalMusicStatus");
+
+      const setProposalMusicState = (isPlaying) => {
+        proposalMusicButton.setAttribute("aria-pressed", String(isPlaying));
+        proposalMusicButton.textContent = isPlaying ? "♫ Pause music" : "♫ Play music";
+      };
+
+      const playProposalMusic = () => {
+        void proposalMusic.play().then(() => {
+          setProposalMusicState(true);
+          proposalMusicStatus.textContent = "Proposal music is playing.";
+        }).catch(() => {
+          setProposalMusicState(false);
+          proposalMusicStatus.textContent = "Tap Play music to start the soundtrack.";
+        });
+      };
+
+      proposalMusicButton.addEventListener("click", () => {
+        if (proposalMusic.paused) {
+          playProposalMusic();
+          return;
+        }
+
+        proposalMusic.pause();
+        setProposalMusicState(false);
+        proposalMusicStatus.textContent = "Proposal music is paused.";
+      });
+
+      proposalMusic.addEventListener("playing", () => setProposalMusicState(true));
+      proposalMusic.addEventListener("pause", () => setProposalMusicState(false));
+      proposalMusic.addEventListener("error", () => {
+        setProposalMusicState(false);
+        proposalMusicStatus.textContent = "The soundtrack could not be loaded.";
+      });
+      playProposalMusic();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I Love You Sripriya ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root{
+    --night:#190d17;
+    --wine:#2a101e;
+    --rose:#ee7e91;
+    --red:#ed2448;
+    --cream:#fff3ef;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    min-height:100svh;
+    overflow:hidden;
+    background:radial-gradient(ellipse at 75% 30%,#601328 0,#34101f 35%,var(--night) 76%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+    color:var(--cream);
+}
+
+/* ⭐ Stars */
+.star{
+    position:absolute;
+    z-index:0;
+    width:2px;
+    height:2px;
+    background:var(--cream);
+    border-radius:50%;
+    box-shadow:0 0 7px rgba(238,126,145,.65);
+    animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+    from{opacity:.3}
+    to{opacity:1}
+}
+
+/* 🌙 Moon */
+.moon{
+    position:absolute;
+    z-index:1;
+    top:8%;
+    right:10%;
+    width:clamp(72px,18vw,110px);
+    aspect-ratio:1;
+    border-radius:50%;
+    background:radial-gradient(circle at 34% 30%,#fff 0,#fff3ef 48%,#ee7e91 100%);
+    box-shadow:0 0 34px rgba(238,126,145,.65),0 0 88px rgba(237,36,72,.25);
+    animation:moonGlow 2.5s infinite alternate;
+}
+@keyframes moonGlow{
+    from{
+        box-shadow:0 0 25px rgba(238,126,145,.5),0 0 60px rgba(237,36,72,.18);
+    }
+    to{
+        box-shadow:0 0 48px rgba(238,126,145,.85),0 0 100px rgba(237,36,72,.36);
+    }
+}
+
+/* ❤️ Start Button */
+.start-btn{
+    z-index:3;
+    padding:14px clamp(22px,7vw,40px);
+    border:1px solid rgba(255,190,192,.65);
+    border-radius:999px;
+    background:linear-gradient(115deg,#ed2448,#8a0d27);
+    box-shadow:0 12px 32px rgba(173,12,43,.35);
+    color:var(--cream);
+    font-size:clamp(16px,5vw,22px);
+    font-weight:700;
+    transition:transform .2s ease,box-shadow .2s ease;
+}
+.start-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 16px 38px rgba(220,22,57,.48);
+}
+
+/* ❤️ Container */
+.heart-container{
+    position:absolute;
+    z-index:2;
+    display:none;
+    width:min(360px,calc(100vw - 32px));
+    aspect-ratio:18/17;
+}
+
+/* ❤️ SVG */
+svg{
+    width:100%;
+    height:100%;
+}
+
+/* ❤️ Red Heart (NO GAP) */
+#heartFill{
+    fill:#ed2448;
+    stroke:#fff3ef;
+    stroke-width:4;
+    stroke-linejoin:round;
+    opacity:0;
+    transform:scale(.6);
+    transform-origin:center;
+}
+
+/* ✏️ White Sketch */
+#heartSketch{
+    fill:none;
+    stroke:#fff3ef;
+    stroke-width:4;
+    stroke-linejoin:round;
+    stroke-dasharray:1400;
+    stroke-dashoffset:1400;
+    animation:draw 4s ease forwards;
+}
+
+/* Animations */
+.show-fill{
+    animation:fillIn 1.2s ease forwards;
+}
+
+@keyframes draw{
+    to{stroke-dashoffset:0}
+}
+
+@keyframes fillIn{
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* 🏹 Arrow */
+.arrow{
+    position:absolute;
+    width:min(380px,92vw);
+    height:6px;
+    background:#ee7e91;
+    top:50%;
+    left:-110vw;
+    opacity:0;
+}
+
+.arrow::after{
+    content:"";
+    position:absolute;
+    right:-20px;
+    top:-10px;
+    border-left:20px solid #ee7e91;
+    border-top:13px solid transparent;
+    border-bottom:13px solid transparent;
+}
+
+.shoot{
+    animation:shoot 2s forwards;
+    opacity:1;
+}
+
+@keyframes shoot{
+    0%{left:-110vw;opacity:1}
+    78%{opacity:1}
+    100%{left:-8%;opacity:0}
+}
+
+/* 💘 Text */
+.heart-text{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:16px;
+    color:#fff3ef;
+    font-size:clamp(17px,5vw,24px);
+    font-weight:bold;
+    opacity:0;
+    text-shadow:0 3px 14px rgba(68,4,22,.55);
+}
+
+.show-text{
+    animation:showText 1s forwards;
+}
+
+@keyframes showText{
+    to{opacity:1}
+}
+
+@media(max-width:480px){
+    .moon{top:7%;right:8%}
+    .heart-container{width:min(360px,calc(100vw - 28px))}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌙 Moon -->
+<div class="moon"></div>
+
+<button id="startBtn" class="start-btn">💖 Click To Begin 💖</button>
+
+<div id="heartWrap" class="heart-container">
+
+    <div id="arrow" class="arrow"></div>
+
+    <svg viewBox="0 0 512 512">
+
+        <!-- ❤️ Solid Red Heart -->
+        <path id="heartFill"
+        d="M256 464
+           C120 360 48 288 48 192
+           C48 96 160 64 256 160
+           C352 64 464 96 464 192
+           C464 288 392 360 256 464"/>
+
+        <!-- ✏️ Sketch -->
+        <path id="heartSketch"
+        d="M256 464
+           C120 360 48 288 48 192
+           C48 96 160 64 256 160
+           C352 64 464 96 464 192
+           C464 288 392 360 256 464"/>
+    </svg>
+
+    <div id="text" class="heart-text">
+        💘 Arun ❤️<br>
+        Weds 💍<br>
+        Sripriya 💘
+    </div>
+</div>
+
+<audio id="bgm" loop>
+    <source src="assets/lovebgm2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* ⭐ Stars */
+for(let i=0;i<140;i++){
+    let s=document.createElement("div");
+    s.className="star";
+    s.style.top=Math.random()*100+"%";
+    s.style.left=Math.random()*100+"%";
+    s.style.animationDuration=(Math.random()*2+1)+"s";
+    document.body.appendChild(s);
+}
+
+const btn = document.getElementById("startBtn");
+const heart = document.getElementById("heartWrap");
+const fill = document.getElementById("heartFill");
+const arrow = document.getElementById("arrow");
+const text = document.getElementById("text");
+const bgm = document.getElementById("bgm");
+
+btn.onclick = () => {
+    btn.style.display="none";
+    heart.style.display="block";
+    bgm.volume = 0.7;
+    bgm.play();
+
+    setTimeout(()=>fill.classList.add("show-fill"),4200);
+    setTimeout(()=>arrow.classList.add("shoot"),5600);
+    setTimeout(()=>text.classList.add("show-text"),7200);
+};
+</script>
+
+</body>
+</html>
